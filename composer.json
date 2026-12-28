@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/ikea",
+  "description": "PHP client for Crawlora's hosted IKEA API. Access product search, product details, categories, availability and store discovery.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "ikea",
+    "ikea-api",
+    "ikea-scraper",
+    "ikea-data",
+    "ikea-product-search",
+    "ikea-product-details",
+    "ikea-categories",
+    "ikea-availability-store-discovery"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Ikea\\": "php/src/Crawlora/Ikea/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Ikea\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=ikea-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-ikea",
+    "docs": "https://github.com/Crawlora-org/crawlora-ikea/blob/main/php/README.md"
+  }
+}

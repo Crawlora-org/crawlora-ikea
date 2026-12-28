@@ -1,0 +1,625 @@
+{
+  "platform": "ikea",
+  "operationCount": 9,
+  "operationIds": [
+    "ikea-availability",
+    "ikea-categories",
+    "ikea-category",
+    "ikea-product",
+    "ikea-reviews",
+    "ikea-search",
+    "ikea-store",
+    "ikea-stores",
+    "ikea-suggest"
+  ],
+  "methods": {
+    "availability": "ikea-availability",
+    "categories": "ikea-categories",
+    "category": "ikea-category",
+    "product": "ikea-product",
+    "reviews": "ikea-reviews",
+    "search": "ikea-search",
+    "store": "ikea-store",
+    "stores": "ikea-stores",
+    "suggest": "ikea-suggest"
+  },
+  "operations": {
+    "ikea-availability": {
+      "id": "ikea-availability",
+      "method": "GET",
+      "path": "/ikea/availability",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_no",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "IKEA item number",
+          "in": "query",
+          "name": "item_no",
+          "required": true,
+          "type": "string",
+          "x-example": "80213074"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-categories": {
+      "id": "ikea-categories",
+      "method": "GET",
+      "path": "/ikea/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Case-insensitive substring filter on category name",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "desk"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 100,
+          "description": "Result count per page (1-1000)",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-category": {
+      "id": "ikea-category",
+      "method": "GET",
+      "path": "/ikea/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "price-low",
+            "price-high",
+            "newest",
+            "rating",
+            "name",
+            "popular",
+            "width",
+            "height",
+            "depth",
+            "length"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "IKEA category key",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "20649"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based result offset",
+          "in": "query",
+          "maximum": 9999,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "default": 24,
+          "description": "Result count (1-100)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "size",
+          "type": "integer"
+        },
+        {
+          "default": "relevance",
+          "description": "Result order",
+          "enum": [
+            "relevance",
+            "price-low",
+            "price-high",
+            "newest",
+            "rating",
+            "name",
+            "popular",
+            "width",
+            "height",
+            "depth",
+            "length"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-product": {
+      "id": "ikea-product",
+      "method": "GET",
+      "path": "/ikea/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_no",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "IKEA item number",
+          "in": "query",
+          "name": "item_no",
+          "required": true,
+          "type": "string",
+          "x-example": "80213074"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-reviews": {
+      "id": "ikea-reviews",
+      "method": "GET",
+      "path": "/ikea/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "item_no",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "IKEA item number",
+          "in": "query",
+          "name": "item_no",
+          "required": true,
+          "type": "string",
+          "x-example": "80213074"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-search": {
+      "id": "ikea-search",
+      "method": "GET",
+      "path": "/ikea/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text product search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "desk"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "default": 24,
+          "description": "Result count (1-100)",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-store": {
+      "id": "ikea-store",
+      "method": "GET",
+      "path": "/ikea/store",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "IKEA store URL slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "burbank"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-stores": {
+      "id": "ikea-stores",
+      "method": "GET",
+      "path": "/ikea/stores",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "ikea-suggest": {
+      "id": "ikea-suggest",
+      "method": "GET",
+      "path": "/ikea/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial or full search term",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "des"
+        },
+        {
+          "default": "us",
+          "description": "Lowercase 2-letter IKEA site country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Lowercase 2-letter IKEA site language code",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "default": 5,
+          "description": "Top-product count (1-20)",
+          "in": "query",
+          "maximum": 20,
+          "minimum": 1,
+          "name": "size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

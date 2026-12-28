@@ -1,0 +1,1802 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "ikea.AvailabilityResponse": {
+      "properties": {
+        "available_for_click_collect": {
+          "type": "boolean"
+        },
+        "available_for_home_delivery": {
+          "type": "boolean"
+        },
+        "click_collect": {
+          "$ref": "#/definitions/ikea.PickupAvailability"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of the availability payload the typed fields\ndo not model (stock levels, forecasts, restock dates, delivery windows, ...).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "home_delivery": {
+          "$ref": "#/definitions/ikea.DeliveryAvailability"
+        },
+        "item_no": {
+          "example": "80213074",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/ikea.CategoryEntry"
+          },
+          "type": "array"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_next": {
+          "example": true,
+          "type": "boolean"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 100,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 929,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.CategoryEntry": {
+      "properties": {
+        "key": {
+          "example": "20649",
+          "type": "string"
+        },
+        "level": {
+          "description": "Level is this category's depth in the taxonomy tree: 1 for a\ntop-level department, 2 for its direct children, and so on.",
+          "example": 2,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Desks & computer desks",
+          "type": "string"
+        },
+        "parent_key": {
+          "description": "ParentKey is the immediate parent category's own key, empty for a\ntop-level department. Some categories are cross-listed under more\nthan one parent in IKEA's own taxonomy (e.g. \"Knobs and handles\"\nunder both PAX and BESTÅ) -- ParentKey records one such parent, not\nevery one; see this file's doc comment.",
+          "example": "20649",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.CategoryRef": {
+      "properties": {
+        "key": {
+          "example": "20649",
+          "type": "string"
+        },
+        "name": {
+          "example": "Desks & computer desks",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.CategoryResponse": {
+      "properties": {
+        "category_key": {
+          "example": "20649",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Desks & computer desks",
+          "type": "string"
+        },
+        "category_url": {
+          "type": "string"
+        },
+        "count": {
+          "description": "Count is the number of products returned in this page; Total is\nIKEA's own total match count for the category. A request whose\nOffset is beyond Total returns Count 0 and Total 0 (IKEA's own\nresponse omits total-count metadata once the offset runs past the\nend of the result set -- confirmed live 2026-08-20).",
+          "example": 24,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the upstream category payload keys this response does not\nmodel (filters, sort options, banners, the category page metadata, ...).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/ikea.ProductSummary"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "example": "relevance",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 263,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.Color": {
+      "properties": {
+        "hex": {
+          "example": "ffffff",
+          "type": "string"
+        },
+        "id": {
+          "example": "10156",
+          "type": "string"
+        },
+        "name": {
+          "example": "white",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.DeliveryAvailability": {
+      "properties": {
+        "in_range": {
+          "type": "boolean"
+        },
+        "message_type": {
+          "description": "MessageType is IKEA's own stock-probability code, e.g.\n\"HIGH_IN_STOCK\", \"LOW_IN_STOCK\", \"OUT_OF_STOCK\" -- values other than\nthese three were not observed live this pass; surfaced verbatim\nrather than validated against a closed enum since it is response\ndata from IKEA's own system, not a caller-supplied parameter.",
+          "example": "HIGH_IN_STOCK",
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.PickupAvailability": {
+      "properties": {
+        "in_range": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.Price": {
+      "properties": {
+        "currency_code": {
+          "example": "USD",
+          "type": "string"
+        },
+        "current": {
+          "example": 99.99,
+          "type": "number"
+        },
+        "discount_amount": {
+          "example": 15.01,
+          "type": "number"
+        },
+        "discount_percentage": {
+          "example": 15,
+          "type": "number"
+        },
+        "formatted": {
+          "example": "$99.99",
+          "type": "string"
+        },
+        "previous": {
+          "example": 95,
+          "type": "number"
+        },
+        "previous_formatted": {
+          "example": "$95.00",
+          "type": "string"
+        },
+        "tag": {
+          "description": "Tag is IKEA's own price-badge code, e.g. \"FAMILY_PRICE\" for an IKEA\nFamily member price. TagText is its human-readable label, e.g. \"IKEA\nFamily price\".",
+          "example": "FAMILY_PRICE",
+          "type": "string"
+        },
+        "tag_text": {
+          "example": "IKEA Family price",
+          "type": "string"
+        },
+        "valid_from": {
+          "example": "2026-08-03",
+          "type": "string"
+        },
+        "valid_to": {
+          "example": "2026-09-07",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.Product": {
+      "properties": {
+        "category_path": {
+          "items": {
+            "$ref": "#/definitions/ikea.CategoryRef"
+          },
+          "type": "array"
+        },
+        "colors": {
+          "items": {
+            "$ref": "#/definitions/ikea.Color"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream product key this summary does not model\n(price details beyond the typed price, descriptions, materials, badges,\nonline-sellable flags, assembly and bundle data, ...).",
+          "type": "object"
+        },
+        "filter_class": {
+          "description": "FilterClass is IKEA's own product-type slug, e.g. \"desks\" -- usable as\na coarse category signal, though it is not currently accepted back as\na category-browse filter by this endpoint (see this package's doc\ncomment).",
+          "example": "desks",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/ikea.ProductImage"
+          },
+          "type": "array"
+        },
+        "item_no": {
+          "example": "80213074",
+          "type": "string"
+        },
+        "measure_text": {
+          "example": "41 3/8x19 5/8 \"",
+          "type": "string"
+        },
+        "name": {
+          "example": "MICKE",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/ikea.Price"
+        },
+        "product_url": {
+          "type": "string"
+        },
+        "quick_facts": {
+          "items": {
+            "$ref": "#/definitions/ikea.QuickFact"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "$ref": "#/definitions/ikea.Rating"
+        },
+        "type_name": {
+          "example": "Desk",
+          "type": "string"
+        },
+        "valid_design": {
+          "description": "ValidDesign is IKEA's own color/finish descriptor for this exact item,\ne.g. \"white\" or \"black-brown\" -- the design this specific item number\nrepresents, as opposed to Colors below (every color swatch shown for\nthe product family).",
+          "example": "white",
+          "type": "string"
+        },
+        "variant_count": {
+          "description": "VariantCount is the total number of other purchasable size/color/design\noptions this product has, which may exceed len(Variants) -- the search\nendpoint's own gprDescription block does not always enumerate every\nvariant.",
+          "example": 3,
+          "type": "integer"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/ikea.Variant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.ProductImage": {
+      "properties": {
+        "alt_text": {
+          "type": "string"
+        },
+        "type": {
+          "example": "MAIN_PRODUCT_IMAGE",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.ProductResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/definitions/ikea.Product"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.ProductSummary": {
+      "properties": {
+        "colors": {
+          "items": {
+            "$ref": "#/definitions/ikea.Color"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream product key this summary does not model\n(price details beyond the typed price, descriptions, materials, badges,\nonline-sellable flags, assembly and bundle data, ...).",
+          "type": "object"
+        },
+        "filter_class": {
+          "description": "FilterClass is IKEA's own product-type slug, e.g. \"desks\" -- usable as\na coarse category signal, though it is not currently accepted back as\na category-browse filter by this endpoint (see this package's doc\ncomment).",
+          "example": "desks",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "item_no": {
+          "example": "80213074",
+          "type": "string"
+        },
+        "measure_text": {
+          "example": "41 3/8x19 5/8 \"",
+          "type": "string"
+        },
+        "name": {
+          "example": "MICKE",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/ikea.Price"
+        },
+        "product_url": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/ikea.Rating"
+        },
+        "type_name": {
+          "example": "Desk",
+          "type": "string"
+        },
+        "valid_design": {
+          "description": "ValidDesign is IKEA's own color/finish descriptor for this exact item,\ne.g. \"white\" or \"black-brown\" -- the design this specific item number\nrepresents, as opposed to Colors below (every color swatch shown for\nthe product family).",
+          "example": "white",
+          "type": "string"
+        },
+        "variant_count": {
+          "description": "VariantCount is the total number of other purchasable size/color/design\noptions this product has, which may exceed len(Variants) -- the search\nendpoint's own gprDescription block does not always enumerate every\nvariant.",
+          "example": 3,
+          "type": "integer"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/ikea.Variant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.QuickFact": {
+      "properties": {
+        "name": {
+          "example": "Firm",
+          "type": "string"
+        },
+        "type_name": {
+          "example": "Firmness",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.Rating": {
+      "properties": {
+        "count": {
+          "example": 6367,
+          "type": "integer"
+        },
+        "value": {
+          "example": 4.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.RelatedSearch": {
+      "properties": {
+        "count": {
+          "example": 48,
+          "type": "integer"
+        },
+        "text": {
+          "example": "desk chair",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.Review": {
+      "properties": {
+        "author": {
+          "example": "Alexis",
+          "type": "string"
+        },
+        "author_country": {
+          "description": "AuthorCountry is the reviewer's own self-reported country, as IKEA\ndisplays it (e.g. \"United States\") -- not a normalized country code.",
+          "example": "United States",
+          "type": "string"
+        },
+        "rating": {
+          "example": 5,
+          "type": "integer"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Great buy",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.ReviewsResponse": {
+      "properties": {
+        "average_rating": {
+          "example": 4.5,
+          "type": "number"
+        },
+        "count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "item_no": {
+          "example": "80213074",
+          "type": "string"
+        },
+        "rating_count": {
+          "example": 6367,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/ikea.Review"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.SearchResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of products returned in this response; Total is\nIKEA's own total match count across the full result set (there is no\nconfirmed-working pagination parameter for retrieving results beyond\nSize in one call -- see this package's doc comment).",
+          "example": 24,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "did_you_mean": {
+          "description": "DidYouMean is populated only when IKEA's own spell-correction\nsuggests a different query than the one submitted.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the upstream search page keys this response does not model\n(filters, sort options, banners, redirects, ...).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/ikea.ProductSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "desk",
+          "type": "string"
+        },
+        "related_searches": {
+          "description": "RelatedSearches are IKEA's own suggested related queries with their\nown result counts.",
+          "items": {
+            "$ref": "#/definitions/ikea.RelatedSearch"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 203,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoreAddress": {
+      "properties": {
+        "city": {
+          "example": "Burbank",
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "postal_code": {
+          "example": "91502",
+          "type": "string"
+        },
+        "state": {
+          "example": "CA",
+          "type": "string"
+        },
+        "street": {
+          "example": "600 South IKEA Way",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoreAndDetail": {
+      "properties": {
+        "address": {
+          "$ref": "#/definitions/ikea.StoreAddress"
+        },
+        "geo": {
+          "$ref": "#/definitions/ikea.StoreGeo"
+        },
+        "hours": {
+          "items": {
+            "$ref": "#/definitions/ikea.StoreHours"
+          },
+          "type": "array"
+        },
+        "location_type": {
+          "example": "Store",
+          "type": "string"
+        },
+        "name": {
+          "example": "IKEA Burbank",
+          "type": "string"
+        },
+        "price_range": {
+          "example": "$$",
+          "type": "string"
+        },
+        "slug": {
+          "example": "burbank",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoreGeo": {
+      "properties": {
+        "latitude": {
+          "example": 34.1745,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -118.3032,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoreHours": {
+      "properties": {
+        "closes": {
+          "example": "21:00",
+          "type": "string"
+        },
+        "days": {
+          "example": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Sunday"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "opens": {
+          "example": "10:00",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoreRef": {
+      "properties": {
+        "location_type": {
+          "description": "LocationType is IKEA's own location-type label, e.g. \"Store\",\n\"Small store\", \"Plan & order point with pick-up\", \"Order point\",\n\"Pick-up point\" -- surfaced verbatim rather than validated against a\nclosed enum since it is response data from IKEA's own directory, not\na caller-supplied parameter.",
+          "example": "Store",
+          "type": "string"
+        },
+        "name": {
+          "example": "IKEA Burbank, CA",
+          "type": "string"
+        },
+        "region": {
+          "description": "Region is the directory's own grouping heading for this location\n(e.g. \"Los Angeles Area & Southern California\"). Empty for the\ndirectory's leading entries, which appear before any region heading\n-- confirmed live 2026-08-20.",
+          "example": "Los Angeles Area & Southern California",
+          "type": "string"
+        },
+        "slug": {
+          "example": "burbank",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoreResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "store": {
+          "$ref": "#/definitions/ikea.StoreAndDetail"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.StoresResponse": {
+      "properties": {
+        "count": {
+          "example": 84,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stores": {
+          "items": {
+            "$ref": "#/definitions/ikea.StoreRef"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.SuggestResponse": {
+      "properties": {
+        "count": {
+          "example": 5,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/ikea.ProductSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "des",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/ikea.RelatedSearch"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.Variant": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream key of this variant the typed fields do not model.",
+          "type": "object"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "item_no": {
+          "example": "10244743",
+          "type": "string"
+        },
+        "name": {
+          "example": "MICKE",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/ikea.Price"
+        },
+        "product_url": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/ikea.Rating"
+        },
+        "type_name": {
+          "example": "Desk",
+          "type": "string"
+        },
+        "valid_design": {
+          "example": "black-brown",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.availabilityResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.AvailabilityResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.categoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.CategoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.storeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.StoreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.storesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.StoresResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ikea.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/ikea.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/ikea/availability": {
+      "get": {
+        "description": "Returns one IKEA item's real-time home-delivery and click-and-collect stock signal for the requested country. item_no is IKEA's own item number.",
+        "operationId": "ikea-availability",
+        "parameters": [
+          {
+            "description": "IKEA item number",
+            "in": "query",
+            "name": "item_no",
+            "required": true,
+            "type": "string",
+            "x-example": "80213074"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.availabilityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an IKEA item's real-time stock availability",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/categories": {
+      "get": {
+        "description": "Returns a page of IKEA's full category taxonomy, sourced from IKEA's own site navigation data: every top-level department and nested subcategory, with the key each one uses as ikea_category's own category input. key is IKEA's own category key (numeric, e.g. 20649, or a short alphanumeric department code, e.g. st001). parent_key is the immediate parent category's own key (empty for a top-level department); level is depth in the taxonomy tree, starting at 1. q optionally filters by a case-insensitive substring of name.",
+        "operationId": "ikea-categories",
+        "parameters": [
+          {
+            "description": "Case-insensitive substring filter on category name",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "desk"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 100,
+            "description": "Result count per page (1-1000)",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover IKEA category keys",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/category": {
+      "get": {
+        "description": "Returns one page of an IKEA category's product listing, with real offset/size pagination and sort. category is IKEA's own category key (e.g. 20649), taken from a category URL's trailing -{key}/ segment, a product's own category_path field, or GET /ikea/categories, which discovers every valid category value.",
+        "operationId": "ikea-category",
+        "parameters": [
+          {
+            "description": "IKEA category key",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "20649"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based result offset",
+            "in": "query",
+            "maximum": 9999,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "default": 24,
+            "description": "Result count (1-100)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "default": "relevance",
+            "description": "Result order",
+            "enum": [
+              "relevance",
+              "price-low",
+              "price-high",
+              "newest",
+              "rating",
+              "name",
+              "popular",
+              "width",
+              "height",
+              "depth",
+              "length"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.categoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse an IKEA category",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/product": {
+      "get": {
+        "description": "Returns one IKEA item's full detail: name, price, rating, every product image, quick facts, and category breadcrumb path. item_no is IKEA's own item number (8 digits, optionally prefixed with \"s\" for a combination/set article), taken from a search result's item_no field or an ikea.com product page's own URL.",
+        "operationId": "ikea-product",
+        "parameters": [
+          {
+            "description": "IKEA item number",
+            "in": "query",
+            "name": "item_no",
+            "required": true,
+            "type": "string",
+            "x-example": "80213074"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an IKEA product's detail",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/reviews": {
+      "get": {
+        "description": "Returns one IKEA item's own highlighted customer reviews (title, rating, text, author) plus its aggregate rating, sourced from the product page's own curated reviews carousel. This is a small, representative set of reviews (a handful per item), not the full paginated review list.",
+        "operationId": "ikea-reviews",
+        "parameters": [
+          {
+            "description": "IKEA item number",
+            "in": "query",
+            "name": "item_no",
+            "required": true,
+            "type": "string",
+            "x-example": "80213074"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an IKEA item's highlighted customer reviews",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/search": {
+      "get": {
+        "description": "Searches IKEA products and returns name, price, rating, images, colors, and variant data. q is a free-text query; an IKEA item number also resolves as its own single result. country and language select IKEA's per-country site (default us/en). A zero total with an empty products list is a valid no-results response.",
+        "operationId": "ikea-search",
+        "parameters": [
+          {
+            "description": "Free-text product search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "desk"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "default": 24,
+            "description": "Result count (1-100)",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search IKEA products",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/store": {
+      "get": {
+        "description": "Returns one IKEA physical location's full detail: address, geo coordinates, opening hours, and price range. slug is IKEA's own store URL slug, taken from an ikea_stores result's own slug field. Geo, hours, and price range are only present for full/small stores; order points and pick-up-only points return address only.",
+        "operationId": "ikea-store",
+        "parameters": [
+          {
+            "description": "IKEA store URL slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "burbank"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.storeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an IKEA store's detail",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/stores": {
+      "get": {
+        "description": "Returns IKEA's own directory of physical locations for the requested country: name, URL slug, region grouping, and location type (Store, Small store, Plan & order point with pick-up, etc). Each slug is usable directly as ikea_store's own slug input.",
+        "operationId": "ikea-stores",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.storesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List IKEA physical store locations",
+        "tags": [
+          "ikea"
+        ]
+      }
+    },
+    "/ikea/suggest": {
+      "get": {
+        "description": "Returns IKEA's own search-box typeahead result for a partial or full query: suggested query completions with their own match counts, plus a small number of top matching products. A query with no matches returns a clean empty response.",
+        "operationId": "ikea-suggest",
+        "parameters": [
+          {
+            "description": "Partial or full search term",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "des"
+          },
+          {
+            "default": "us",
+            "description": "Lowercase 2-letter IKEA site country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Lowercase 2-letter IKEA site language code",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "default": 5,
+            "description": "Top-product count (1-20)",
+            "in": "query",
+            "maximum": 20,
+            "minimum": 1,
+            "name": "size",
+            "type": "integer"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ikea.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get IKEA search-box typeahead suggestions",
+        "tags": [
+          "ikea"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "ikea"
+    }
+  ]
+}
