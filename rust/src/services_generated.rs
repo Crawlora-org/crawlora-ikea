@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            ikea: IkeaApi { inner: Arc::clone(&inner) },
+            ikea: IkeaApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -125,39 +127,56 @@ pub struct IkeaApi {
 
 impl IkeaApi {
     pub async fn availability(&self, params: IkeaAvailabilityParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-availability", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-availability", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn categories(&self, params: IkeaCategoriesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-categories", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn category(&self, params: IkeaCategoryParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-category", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-category", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn product(&self, params: IkeaProductParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-product", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-product", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn reviews(&self, params: IkeaReviewsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-reviews", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search(&self, params: IkeaSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-search", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-search", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn store(&self, params: IkeaStoreParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-store", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-store", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn stores(&self, params: IkeaStoresParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-stores", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-stores", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn suggest(&self, params: IkeaSuggestParams) -> Result<ApiResponse, Error> {
-        self.inner.call("ikea-suggest", &params, RequestOptions::default()).await
+        self.inner
+            .call("ikea-suggest", &params, RequestOptions::default())
+            .await
     }
-
 }

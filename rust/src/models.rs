@@ -17,23 +17,47 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaAvailabilityResponse {
-    #[serde(rename = "available_for_click_collect", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "available_for_click_collect",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub available_for_click_collect: Option<bool>,
-    #[serde(rename = "available_for_home_delivery", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "available_for_home_delivery",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub available_for_home_delivery: Option<bool>,
-    #[serde(rename = "click_collect", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "click_collect",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub click_collect: Option<ModelIkeaPickupAvailability>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "home_delivery", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "home_delivery",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub home_delivery: Option<ModelIkeaDeliveryAvailability>,
     #[serde(rename = "item_no", default, skip_serializing_if = "Option::is_none")]
     pub item_no: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -41,11 +65,19 @@ pub struct ModelIkeaAvailabilityResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaCategoriesResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelIkeaCategoryEntry>>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "has_next", default, skip_serializing_if = "Option::is_none")]
     pub has_next: Option<bool>,
@@ -55,7 +87,11 @@ pub struct ModelIkeaCategoriesResponse {
     pub page: Option<i64>,
     #[serde(rename = "page_size", default, skip_serializing_if = "Option::is_none")]
     pub page_size: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -71,7 +107,11 @@ pub struct ModelIkeaCategoryEntry {
     pub level: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "parent_key", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "parent_key",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub parent_key: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -91,11 +131,23 @@ pub struct ModelIkeaCategoryRef {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaCategoryResponse {
-    #[serde(rename = "category_key", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_key",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_key: Option<String>,
-    #[serde(rename = "category_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_name: Option<String>,
-    #[serde(rename = "category_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_url: Option<String>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
@@ -103,7 +155,11 @@ pub struct ModelIkeaCategoryResponse {
     pub country: Option<String>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
@@ -113,7 +169,11 @@ pub struct ModelIkeaCategoryResponse {
     pub products: Option<Vec<ModelIkeaProductSummary>>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -137,9 +197,17 @@ pub struct ModelIkeaColor {
 pub struct ModelIkeaDeliveryAvailability {
     #[serde(rename = "in_range", default, skip_serializing_if = "Option::is_none")]
     pub in_range: Option<bool>,
-    #[serde(rename = "message_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "message_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub message_type: Option<String>,
-    #[serde(rename = "updated_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "updated_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub updated_at: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -155,25 +223,45 @@ pub struct ModelIkeaPickupAvailability {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaPrice {
-    #[serde(rename = "currency_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "currency_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub currency_code: Option<String>,
     #[serde(rename = "current", default, skip_serializing_if = "Option::is_none")]
     pub current: Option<f64>,
-    #[serde(rename = "discount_amount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "discount_amount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub discount_amount: Option<f64>,
-    #[serde(rename = "discount_percentage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "discount_percentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub discount_percentage: Option<f64>,
     #[serde(rename = "formatted", default, skip_serializing_if = "Option::is_none")]
     pub formatted: Option<String>,
     #[serde(rename = "previous", default, skip_serializing_if = "Option::is_none")]
     pub previous: Option<f64>,
-    #[serde(rename = "previous_formatted", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "previous_formatted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub previous_formatted: Option<String>,
     #[serde(rename = "tag", default, skip_serializing_if = "Option::is_none")]
     pub tag: Option<String>,
     #[serde(rename = "tag_text", default, skip_serializing_if = "Option::is_none")]
     pub tag_text: Option<String>,
-    #[serde(rename = "valid_from", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valid_from",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub valid_from: Option<String>,
     #[serde(rename = "valid_to", default, skip_serializing_if = "Option::is_none")]
     pub valid_to: Option<String>,
@@ -183,13 +271,21 @@ pub struct ModelIkeaPrice {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaProduct {
-    #[serde(rename = "category_path", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "category_path",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub category_path: Option<Vec<ModelIkeaCategoryRef>>,
     #[serde(rename = "colors", default, skip_serializing_if = "Option::is_none")]
     pub colors: Option<Vec<ModelIkeaColor>>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
-    #[serde(rename = "filter_class", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "filter_class",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub filter_class: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
@@ -197,23 +293,43 @@ pub struct ModelIkeaProduct {
     pub images: Option<Vec<ModelIkeaProductImage>>,
     #[serde(rename = "item_no", default, skip_serializing_if = "Option::is_none")]
     pub item_no: Option<String>,
-    #[serde(rename = "measure_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "measure_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub measure_text: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelIkeaPrice>,
-    #[serde(rename = "product_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_url: Option<String>,
-    #[serde(rename = "quick_facts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "quick_facts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub quick_facts: Option<Vec<ModelIkeaQuickFact>>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<ModelIkeaRating>,
     #[serde(rename = "type_name", default, skip_serializing_if = "Option::is_none")]
     pub type_name: Option<String>,
-    #[serde(rename = "valid_design", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valid_design",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub valid_design: Option<String>,
-    #[serde(rename = "variant_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "variant_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub variant_count: Option<i64>,
     #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<ModelIkeaVariant>>,
@@ -235,11 +351,19 @@ pub struct ModelIkeaProductImage {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaProductResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "product", default, skip_serializing_if = "Option::is_none")]
     pub product: Option<ModelIkeaProduct>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -251,27 +375,47 @@ pub struct ModelIkeaProductSummary {
     pub colors: Option<Vec<ModelIkeaColor>>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
-    #[serde(rename = "filter_class", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "filter_class",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub filter_class: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
     #[serde(rename = "item_no", default, skip_serializing_if = "Option::is_none")]
     pub item_no: Option<String>,
-    #[serde(rename = "measure_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "measure_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub measure_text: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelIkeaPrice>,
-    #[serde(rename = "product_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_url: Option<String>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<ModelIkeaRating>,
     #[serde(rename = "type_name", default, skip_serializing_if = "Option::is_none")]
     pub type_name: Option<String>,
-    #[serde(rename = "valid_design", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valid_design",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub valid_design: Option<String>,
-    #[serde(rename = "variant_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "variant_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub variant_count: Option<i64>,
     #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<ModelIkeaVariant>>,
@@ -313,7 +457,11 @@ pub struct ModelIkeaRelatedSearch {
 pub struct ModelIkeaReview {
     #[serde(rename = "author", default, skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
-    #[serde(rename = "author_country", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "author_country",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub author_country: Option<String>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<i64>,
@@ -327,19 +475,35 @@ pub struct ModelIkeaReview {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaReviewsResponse {
-    #[serde(rename = "average_rating", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "average_rating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub average_rating: Option<f64>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "item_no", default, skip_serializing_if = "Option::is_none")]
     pub item_no: Option<String>,
-    #[serde(rename = "rating_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rating_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rating_count: Option<i64>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelIkeaReview>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -351,11 +515,19 @@ pub struct ModelIkeaSearchResponse {
     pub count: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "did_you_mean", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "did_you_mean",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub did_you_mean: Option<Vec<String>>,
     #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
     pub extras: Option<serde_json::Value>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
@@ -363,9 +535,17 @@ pub struct ModelIkeaSearchResponse {
     pub products: Option<Vec<ModelIkeaProductSummary>>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "related_searches", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "related_searches",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub related_searches: Option<Vec<ModelIkeaRelatedSearch>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -379,7 +559,11 @@ pub struct ModelIkeaStoreAddress {
     pub city: Option<String>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "postal_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "postal_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub postal_code: Option<String>,
     #[serde(rename = "state", default, skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
@@ -397,11 +581,19 @@ pub struct ModelIkeaStoreAndDetail {
     pub geo: Option<ModelIkeaStoreGeo>,
     #[serde(rename = "hours", default, skip_serializing_if = "Option::is_none")]
     pub hours: Option<Vec<ModelIkeaStoreHours>>,
-    #[serde(rename = "location_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "location_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub location_type: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "price_range", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "price_range",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub price_range: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
@@ -435,7 +627,11 @@ pub struct ModelIkeaStoreHours {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaStoreRef {
-    #[serde(rename = "location_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "location_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub location_type: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -451,9 +647,17 @@ pub struct ModelIkeaStoreRef {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelIkeaStoreResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "store", default, skip_serializing_if = "Option::is_none")]
     pub store: Option<ModelIkeaStoreAndDetail>,
@@ -467,11 +671,19 @@ pub struct ModelIkeaStoresResponse {
     pub count: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "stores", default, skip_serializing_if = "Option::is_none")]
     pub stores: Option<Vec<ModelIkeaStoreRef>>,
@@ -485,7 +697,11 @@ pub struct ModelIkeaSuggestResponse {
     pub count: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
@@ -493,9 +709,17 @@ pub struct ModelIkeaSuggestResponse {
     pub products: Option<Vec<ModelIkeaProductSummary>>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "suggestions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "suggestions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub suggestions: Option<Vec<ModelIkeaRelatedSearch>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -513,13 +737,21 @@ pub struct ModelIkeaVariant {
     pub name: Option<String>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelIkeaPrice>,
-    #[serde(rename = "product_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "product_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub product_url: Option<String>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<ModelIkeaRating>,
     #[serde(rename = "type_name", default, skip_serializing_if = "Option::is_none")]
     pub type_name: Option<String>,
-    #[serde(rename = "valid_design", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valid_design",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub valid_design: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
